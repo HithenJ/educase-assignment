@@ -1,0 +1,43 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple: #6C25FF;
+  --purple-light: #EDE8FF;
+  --purple-text: #6C25FF;
+  --gray-bg: #F7F8F9;
+  --text-dark: #1D2939;
+  --text-medium: #4A4A4A;
+  --text-light: #888888;
+  --border: #D0D5DD;
+  --white: #FFFFFF;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: #E5E5E5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#root {
+  width: 390px;
+  min-height: 100vh;
+  background: var(--white);
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Mobile shell wrapper */
+.phone-wrapper {
+  width: 390px;
+  min-height: 100vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,73 @@
+.page {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1D2939;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.profileSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.cameraIcon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  background: #6C25FF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1D2939;
+}
+
+.email {
+  font-size: 13px;
+  color: #888888;
+}
+
+.bio {
+  font-size: 14px;
+  color: #888888;
+  line-height: 1.7;
+  padding: 20px 24px;
+  border-bottom: 1px solid #F0F0F0;
+}
