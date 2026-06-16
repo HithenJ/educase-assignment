@@ -12,6 +12,8 @@ export default function Login() {
 
   const handleLogin = (e) => {
     e.preventDefault()
+   
+    if (!isActive) return
     navigate('/account')
   }
 

@@ -28,7 +28,8 @@ body {
 #root {
   width: 390px;
   min-height: 100vh;
-  background: var(--white);
+  /* Use app background color instead of white */
+  background: var(--gray-bg);
   position: relative;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
 }
@@ -37,7 +38,8 @@ body {
 .phone-wrapper {
   width: 390px;
   min-height: 100vh;
-  background: var(--white);
+  /* Match overall app background */
+  background: var(--gray-bg);
   display: flex;
   flex-direction: column;
 }
