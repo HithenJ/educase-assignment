@@ -17,8 +17,15 @@ export default function Register() {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
+  const isActive =
+    form.fullName.trim() !== '' &&
+    form.phone.trim() !== '' &&
+    form.email.trim() !== '' &&
+    form.password.trim() !== ''
+
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (!isActive) return
     navigate('/account', { state: { name: form.fullName, email: form.email } })
   }
 
@@ -30,12 +37,13 @@ export default function Register() {
 
       <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="fullName">Full Name<span className={styles.required}>*</span></label>
+          <label className={styles.floatingLabel} htmlFor="fullName">Full Name<span className={styles.required}>*</span></label>
+
           <input
             id="fullName"
             name="fullName"
             type="text"
-            placeholder="Marry Doe"
+            placeholder="Enter full name"
             className={styles.input}
             value={form.fullName}
             onChange={handleChange}
@@ -44,12 +52,12 @@ export default function Register() {
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="phone">Phone number<span className={styles.required}>*</span></label>
+          <label className={styles.floatingLabel} htmlFor="phone">Phone number<span className={styles.required}>*</span></label>
           <input
             id="phone"
             name="phone"
             type="tel"
-            placeholder="Marry Doe"
+            placeholder="Enter phone number"
             className={styles.input}
             value={form.phone}
             onChange={handleChange}
@@ -58,12 +66,12 @@ export default function Register() {
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="email">Email address<span className={styles.required}>*</span></label>
+          <label className={styles.floatingLabel} htmlFor="email">Email address<span className={styles.required}>*</span></label>
           <input
             id="email"
             name="email"
             type="email"
-            placeholder="Marry Doe"
+            placeholder="Enter email address"
             className={styles.input}
             value={form.email}
             onChange={handleChange}
@@ -72,12 +80,12 @@ export default function Register() {
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="password">Password<span className={styles.required}> *</span></label>
+          <label className={styles.floatingLabel} htmlFor="password">Password<span className={styles.required}> *</span></label>
           <input
             id="password"
             name="password"
             type="password"
-            placeholder="Marry Doe"
+            placeholder="Enter password"
             className={styles.input}
             value={form.password}
             onChange={handleChange}
@@ -86,12 +94,12 @@ export default function Register() {
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="company">Company name</label>
+          <label className={styles.floatingLabel} htmlFor="company">Company name</label>
           <input
             id="company"
             name="company"
             type="text"
-            placeholder="Marry Doe"
+            placeholder="Enter company name"
             className={styles.input}
             value={form.company}
             onChange={handleChange}
@@ -108,6 +116,7 @@ export default function Register() {
                 value="yes"
                 checked={form.isAgency === 'yes'}
                 onChange={handleChange}
+                required
               />
               <span>Yes</span>
             </label>
@@ -124,7 +133,7 @@ export default function Register() {
           </div>
         </div>
 
-        <button type="submit" className={styles.btnSubmit}>
+        <button type="submit" disabled={!isActive} className={styles.btnSubmit}>
           Create Account
         </button>
       </form>
